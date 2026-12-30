@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #050507;
+  --title-color: #f5e6eb;
+  --title-glow: rgba(244, 168, 190, 0.22);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--title-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.title-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(18px, 3.8dvh, 40px));
+  padding-right: max(env(safe-area-inset-right, 0px), 20px);
+  padding-bottom: clamp(8px, 1.4dvh, 18px);
+  padding-left: max(env(safe-area-inset-left, 0px), 20px);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.title {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.38rem, 4.4vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--title-color);
+  text-shadow: 0 0 22px var(--title-glow);
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: titleReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+#bouquet-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#bouquet-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 0.96;
+    transform: translateY(0);
+  }
+}
+
+@media (max-height: 520px) {
+  .title-wrap {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    padding-bottom: 6px;
+  }
+
+  .title {
+    font-size: clamp(1.15rem, 3.2vw, 1.65rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    animation: none;
+    opacity: 0.96;
+    transform: none;
+  }
+}
