@@ -1225,10 +1225,12 @@
   });
 
   let resizeTimer = null;
-  window.addEventListener('resize', () => {
+  function scheduleLayout() {
     if (resizeTimer) window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(computeLayout, 60);
-  });
+  }
+  window.addEventListener('resize', scheduleLayout);
+  window.addEventListener('orientationchange', scheduleLayout);
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(computeLayout);

@@ -1,4 +1,4 @@
-# с новым годом
+# С Новым годом нас, любимая
 
 Saf siyah zemin üzerinde, piksel-mozaik (blocky shading) estetiğiyle prosedürel olarak çizilen pembe, mercan ve gül tonlarında lale buketi animasyonu. Sıfır sunucu bağımlılığıyla doğrudan GitHub Pages üzerinde yayınlanabilir.
 
